@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spacebar Counter - Free Spacebar Speed Test & CPS Tester</title>
+<meta name="description" content="Spacebar Counter is a free online spacebar speed test. Press the spacebar for 5, 10, 30 or 60 seconds, check your CPS and beat your best score. No signup.">
+<link rel="canonical" href="https://spacebar-counter-online.github.io/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<!-- Social sharing -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Spacebar Counter - Free Spacebar Speed Test & CPS Tester">
+<meta property="og:description" content="Test how fast you can press the spacebar. Choose 5, 10, 30 or 60 seconds and check your CPS.">
+<meta property="og:url" content="https://spacebar-counter-online.github.io/">
+<meta property="og:site_name" content="Spacebar Counter">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Spacebar Counter - Free Spacebar Speed Test & CPS Tester">
+<meta name="twitter:description" content="Test how fast you can press the spacebar. Check your CPS for 5, 10, 30 or 60 seconds.">
+
+<!-- Schema: WebSite -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "url": "https://spacebar-counter-online.github.io/",
+  "name": "Spacebar Counter",
+  "alternateName": ["Spacebar Speed Test", "Spacebar Counter Online"],
+  "description": "Free Spacebar Counter to test how fast you can press the spacebar. Check your CPS for 5, 10, 30 or 60 seconds.",
+  "inLanguage": "en"
+}
+</script>
+
+<!-- Schema: Organization -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Spacebar Counter",
+  "url": "https://spacebar-counter-online.github.io/",
+  "logo": "https://spacebar-counter-online.github.io/logo.svg"
+}
+</script>
+
+<!-- Schema: FAQPage -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a Spacebar Counter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is a free online tool that counts how many times you press the spacebar in a set time and shows your speed in CPS (presses per second)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a good CPS for the spacebar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On this tool, 5 to 7 CPS is Fast, 7 to 9 is Pro and 9 or more is Legend. The best way to judge yourself is to beat your own earlier scores."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does holding the spacebar count?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Only separate presses are counted, so holding the key will not raise your score."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it on my phone or tablet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Tap the big button on the screen instead of using a spacebar."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my score saved?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, your best scores and last 10 results are saved in your own browser only. Clearing your browser data will remove them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my CPS lower in longer tests?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your hand gets tired over time, so most people slow down in 30 and 60 second tests. That is normal, and each timer keeps its own best score."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which timer should I choose?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Start with 10 seconds. Use 5 seconds for top speed and 30 or 60 seconds to test your stamina."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it free, and does it need an account?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is completely free, with no signup or download. The click sound is off by default and you can turn it on at the top of the page."
+      }
+    }
+  ]
+}
+</script>
+
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><img src="logo.svg" alt="" width="30" height="30"><span>Spacebar Counter</span></a>
+  <div class="tools">
+    <button id="soundBtn" class="ghost" aria-pressed="false">Sound: off</button>
+    <button id="themeBtn" class="ghost">Dark mode</button>
+  </div>
+</header>
+
+<main>
+  <h1>Spacebar Counter</h1>
+  <p class="sub">Welcome to the free online Spacebar Counter. Press the spacebar as fast as you can and see how many times you can hit it in 5, 10, 30 or 60 seconds. The timer starts on your first press, and your CPS (presses per second) updates live, so you can test your spacebar speed, track your best score and keep improving. It works on PC with a keyboard and on mobile with the tap button, and you don't need to sign up.</p>
+
+  <div class="modes" id="modes" role="group" aria-label="Test duration">
+    <button data-t="5">5s</button>
+    <button data-t="10" class="on">10s</button>
+    <button data-t="30">30s</button>
+    <button data-t="60">60s</button>
+    <label class="custom">Custom <input id="custom" type="number" min="1" max="600" placeholder="sec"></label>
+  </div>
+
+  <section class="stats" aria-live="polite">
+    <div><b id="count">0</b><span>Presses</span></div>
+    <div><b id="time">10.0</b><span>Seconds left</span></div>
+    <div><b id="cps">0.0</b><span>CPS</span></div>
+    <div><b id="best">0.0</b><span>Best CPS (this mode)</span></div>
+  </section>
+
+  <button id="pad" class="pad">Press SPACE or tap here</button>
+  <div class="actions">
+    <button id="stop" class="stop" disabled>Stop</button>
+    <button id="again" class="again" disabled>Try again</button>
+    <button id="reset" class="reset">Reset</button>
+  </div>
+
+  <section id="result" class="result" hidden>
+    <h2>Result</h2>
+    <p id="resText"></p>
+    <p id="rank" class="rank"></p>
+    <button id="share">Copy result</button>
+  </section>
+
+  <section class="history">
+    <h2>Recent scores</h2>
+    <ul id="hist"><li class="empty">No tests yet. Press the spacebar to start.</li></ul>
+    <button id="clearHist" class="ghost">Clear history</button>
+  </section>
+
+  <article class="info">
+    <h2>What is a Spacebar Counter?</h2>
+    <p>A Spacebar Counter is a simple online tool that counts how many times you press the spacebar in a set time. You pick a timer, start pressing, and the counter shows your total presses and your speed in CPS (presses per second).</p>
+    <p>It is a quick and fun way to run a spacebar speed test. Gamers use it to warm up, students and typists use it to practice quick finger movement, and friends use it to see who is fastest. It runs in your browser, so there is nothing to download or install.</p>
+
+    <h2>How to use the Spacebar Counter</h2>
+    <ol>
+      <li>Choose a time: 5, 10, 30 or 60 seconds, or type your own custom time.</li>
+      <li>Press the spacebar on your keyboard. On a phone or tablet, tap the big button instead.</li>
+      <li>The timer starts on your first press, so there is no start button to click.</li>
+      <li>Keep pressing until the time runs out, then read your result and your level.</li>
+      <li>Press Stop to pause a test and Continue to resume it. Try again runs the same timer once more, and Reset cancels the test and goes back to the 10 second default.</li>
+    </ol>
+
+    <h2>What is CPS and how is it calculated?</h2>
+    <p>CPS means clicks (or presses) per second. It is the easiest way to compare your speed across tests of different lengths. The formula is simple: total presses divided by the number of seconds.</p>
+    <p>For example, 60 presses in 10 seconds is 60 ÷ 10 = 6 CPS. And 150 presses in 30 seconds is 150 ÷ 30 = 5 CPS. While you are pressing, the live CPS on screen shows your speed so far. Your final CPS uses the full time you chose.</p>
+
+    <h2>Spacebar speed levels</h2>
+    <p>After each test, you get a level based on your CPS. Here is how the levels work:</p>
+    <table>
+      <thead><tr><th>CPS</th><th>Level</th></tr></thead>
+      <tbody>
+        <tr><td>Below 3</td><td>Beginner</td></tr>
+        <tr><td>3 to 5</td><td>Average</td></tr>
+        <tr><td>5 to 7</td><td>Fast</td></tr>
+        <tr><td>7 to 9</td><td>Pro</td></tr>
+        <tr><td>9 and above</td><td>Legend</td></tr>
+      </tbody>
+    </table>
+    <p>Do not worry if you start as a Beginner. Your first few tests are mostly about getting used to the rhythm, and most people improve quickly with a little practice. Your score also depends on your keyboard, your device and the length of the test.</p>
+
+    <h2>Which test length should you pick?</h2>
+    <ul>
+      <li><b>5 seconds:</b> Shows your top burst speed. Your CPS is usually highest here.</li>
+      <li><b>10 seconds:</b> The most popular choice. A good balance of speed and control.</li>
+      <li><b>30 seconds:</b> Tests how well you hold your speed as your hand starts to tire.</li>
+      <li><b>60 seconds:</b> A stamina test. Expect a lower CPS than in short tests.</li>
+      <li><b>Custom:</b> Pick any time from 1 to 600 seconds for your own challenge.</li>
+    </ul>
+    <p>Each timer keeps its own best score, so you can improve at all of them without mixing the results.</p>
+
+    <h2>How to increase your spacebar speed</h2>
+    <p>Speed comes from practice and a relaxed hand. These tips can help:</p>
+    <ul>
+      <li><b>Use your thumb.</b> Most people find it the quickest and most comfortable finger for the spacebar.</li>
+      <li><b>Stay relaxed.</b> A tight hand or wrist slows you down and tires you out faster.</li>
+      <li><b>Press lightly.</b> You do not need to hit the key hard. A quick, light tap is enough.</li>
+      <li><b>Keep your fingers close.</b> Short, small movements are faster than big ones.</li>
+      <li><b>Find a steady rhythm.</b> A smooth pace often beats frantic, uneven pressing.</li>
+      <li><b>Sit comfortably.</b> Keep your wrist in a natural position and your shoulders loose.</li>
+      <li><b>Take breaks.</b> Rest your hand if it feels tired or sore.</li>
+    </ul>
+
+    <h2>A simple 7-day practice plan</h2>
+    <p>If you want a clear routine, try this. Each day takes only a few minutes.</p>
+    <ol>
+      <li><b>Day 1:</b> Do three 10 second tests to find your starting score.</li>
+      <li><b>Day 2:</b> Do five 5 second tests and focus on light, quick taps.</li>
+      <li><b>Day 3:</b> Do three 10 second tests and try to keep a steady rhythm.</li>
+      <li><b>Day 4:</b> Rest, or just do one easy test.</li>
+      <li><b>Day 5:</b> Do two 30 second tests and focus on staying relaxed.</li>
+      <li><b>Day 6:</b> Do three 10 second tests and try to beat your Day 1 score.</li>
+      <li><b>Day 7:</b> Do one 60 second test, then check your history.</li>
+    </ol>
+
+    <h2>Common mistakes to avoid</h2>
+    <ul>
+      <li><b>Holding the key.</b> Held keys are not counted, so always press and release.</li>
+      <li><b>Pressing too hard.</b> It slows you down and makes your hand tired sooner.</li>
+      <li><b>Going all out in long tests.</b> A pace you can keep up beats a fast start that fades.</li>
+      <li><b>Comparing different devices.</b> Keyboards and phones feel different, so compare like with like.</li>
+    </ul>
+
+    <h2>Who uses a Spacebar Counter?</h2>
+    <p>Gamers use it to warm up their fingers before games that need fast spacebar presses, like jumping or button-mashing. Typists use it as a quick drill for hand speed. Many people simply enjoy the challenge, and often share their score with friends to see who gets the highest CPS.</p>
+
+    <h2>Features</h2>
+    <ul>
+      <li>Timer modes for 5, 10, 30 and 60 seconds, plus a custom time</li>
+      <li>Live CPS while you press</li>
+      <li>Best score saved for each mode</li>
+      <li>Recent score history</li>
+      <li>Light and dark mode</li>
+      <li>Optional click sound (off by default)</li>
+      <li>Works on PC, laptop, phone and tablet</li>
+      <li>Free to use, with no signup</li>
+    </ul>
+
+    <h2>Tips for accurate results</h2>
+    <p>For the fairest score, close extra tabs and heavy apps so your browser runs smoothly. Use the same device and keyboard each time you want to compare scores. Try to take your tests when your hand is warm and relaxed, and do not worry about one bad run. Your average over several tests tells you more than a single score.</p>
+
+    <h2>Your privacy</h2>
+    <p>Your best scores and recent results are saved only in your own browser. Nothing is sent to a server. If you want to start fresh, use the Clear history button or clear your browser data.</p>
+
+    <h2>Frequently asked questions</h2>
+    <h3>What is a Spacebar Counter?</h3>
+    <p>It is a free online tool that counts how many times you press the spacebar in a set time and shows your speed in CPS (presses per second).</p>
+    <h3>What is a good CPS for the spacebar?</h3>
+    <p>On this tool, 5 to 7 CPS is Fast, 7 to 9 is Pro and 9 or more is Legend. The best way to judge yourself is to beat your own earlier scores.</p>
+    <h3>Does holding the spacebar count?</h3>
+    <p>No. Only separate presses are counted, so holding the key will not raise your score.</p>
+    <h3>Can I use it on my phone or tablet?</h3>
+    <p>Yes. Tap the big button on the screen instead of using a spacebar.</p>
+    <h3>Is my score saved?</h3>
+    <p>Yes, your best scores and last 10 results are saved in your own browser only. Clearing your browser data will remove them.</p>
+    <h3>Why is my CPS lower in longer tests?</h3>
+    <p>Your hand gets tired over time, so most people slow down in 30 and 60 second tests. That is normal, and each timer keeps its own best score.</p>
+    <h3>Which timer should I choose?</h3>
+    <p>Start with 10 seconds. Use 5 seconds for top speed and 30 or 60 seconds to test your stamina.</p>
+    <h3>Is it free, and does it need an account?</h3>
+    <p>It is completely free, with no signup or download. The click sound is off by default and you can turn it on at the top of the page.</p>
+  </article>
+</main>
+
+<footer>© <span id="year">2026</span> Spacebar Counter. All rights reserved.</footer>
+<script src="script.js"></script>
+</body>
+</html>
